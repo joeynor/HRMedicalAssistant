@@ -1,0 +1,6 @@
+# ONLINE PREPARATION ONLY. setup.sh removes these containers before stage mode.
+services:
+  ollama:
+    networks: [isolated, preparation]
+networks:
+  preparation: {}

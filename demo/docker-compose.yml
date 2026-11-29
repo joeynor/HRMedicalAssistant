@@ -1,0 +1,67 @@
+name: onprem-poc
+services:
+  ollama:
+    image: ollama/ollama:0.6.8
+    pull_policy: never
+    volumes:
+      - models:/root/.ollama
+    networks: [isolated]
+    environment:
+      OLLAMA_NO_CLOUD: '1'
+      OLLAMA_KEEP_ALIVE: 30m
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    security_opt: [no-new-privileges:true]
+  gateway:
+    image: onprem-poc-gateway:local
+    build: .
+    pull_policy: never
+    environment:
+      MODEL: ${MODEL:-qwen2.5:3b}
+      OLLAMA_URL: http://ollama:11434
+      AUDIT_DB: /state/audit.sqlite3
+    volumes:
+      - audit:/state
+    networks: [isolated]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 20
+      start_period: 30s
+  browser:
+    image: onprem-poc-gateway:local
+    pull_policy: never
+    command: [python, /srv/browser_relay.py]
+    volumes:
+      - ./browser_relay.py:/srv/browser_relay.py:ro
+    networks: [browser_access, isolated]
+    ports: ['127.0.0.1:8000:8000']
+    depends_on:
+      gateway:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 5s
+      timeout: 8s
+      retries: 12
+networks:
+  browser_access: {}
+  isolated:
+    internal: true
+volumes:
+  models:
+  audit:
