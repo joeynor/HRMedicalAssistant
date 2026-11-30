@@ -1,0 +1,21 @@
+{
+  "name": "onprem-ai-poc-talk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build",
+    "export": "slidev export --output talk.pdf",
+    "check": "python3 ../scripts/verify_deck.py",
+    "verify:browser": "node ../scripts/verify_browser.mjs"
+  },
+  "dependencies": {
+    "@slidev/cli": "52.1.0",
+    "@slidev/theme-default": "0.25.0",
+    "@fontsource/inter": "5.2.5",
+    "@fontsource/jetbrains-mono": "5.2.5"
+  },
+  "devDependencies": {
+    "playwright-chromium": "1.51.1"
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "path": "demo/docker-compose.yml",
+    "start_line": 63,
+    "end_line": 64,
+    "code": "  isolated:\n    internal: true",
+    "language": "yaml"
+  },
+  {
+    "path": "demo/app/privacy.py",
+    "start_line": 4,
+    "end_line": 5,
+    "code": "PATTERNS = {\n    \"MYKAD\": re.compile(r\"(?<!\\d)\\d{6}[- ]\\d{2}[- ]\\d{4}(?!\\d)\"),",
+    "language": "python"
+  },
+  {
+    "path": "demo/app/audit.py",
+    "start_line": 15,
+    "end_line": 16,
+    "code": "def event_hash(previous, payload):\n    return hashlib.sha256((previous + canonical(payload)).encode()).hexdigest()",
+    "language": "python"
+  },
+  {
+    "path": "demo/app/main.py",
+    "start_line": 100,
+    "end_line": 104,
+    "code": "            draft = Draft.model_validate_json(generated[\"message\"][\"content\"])\n            allowed = {s[\"id\"] for s in sources}\n            if not set(draft.citations) <= allowed:\n                raise ValueError(\"Unknown source citation\")\n            answer, output_pii = redact(draft.answer)",
+    "language": "python"
+  },
+  {
+    "path": "demo/app/main.py",
+    "start_line": 81,
+    "end_line": 84,
+    "code": "    if approval_request:\n        outcome = \"refused\"\n        answer = (\"I cannot approve, reject or pay claims. \"\n                  \"A human HR reviewer must decide.\")",
+    "language": "python"
+  }
+]
